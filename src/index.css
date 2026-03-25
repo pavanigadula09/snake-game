@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: 'VT323', monospace;
+  --color-cyan: #00ffff;
+  --color-magenta: #ff00ff;
+  --color-black: #000000;
+  --color-white: #ffffff;
+}
+
+body {
+  background-color: var(--color-black);
+  color: var(--color-cyan);
+  font-family: var(--font-pixel);
+  overflow: hidden;
+  text-transform: uppercase;
+  margin: 0;
+  padding: 0;
+}
+
+/* CRT Scanlines */
+.scanlines::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 50;
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+}
+
+/* Static Noise */
+.static-bg {
+  position: absolute;
+  inset: -50%;
+  background-image: repeating-radial-gradient(circle at 17% 32%, #ffffff, #000000 0.00085px);
+  animation: static-anim 0.2s infinite;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes static-anim {
+  0% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -5%); }
+  20% { transform: translate(-10%, 5%); }
+  30% { transform: translate(5%, -10%); }
+  40% { transform: translate(-5%, 15%); }
+  50% { transform: translate(-10%, 5%); }
+  60% { transform: translate(15%, 0); }
+  70% { transform: translate(0, 10%); }
+  80% { transform: translate(-15%, 0); }
+  90% { transform: translate(10%, 5%); }
+  100% { transform: translate(5%, 0); }
+}
+
+/* Screen Tear - Steady and Predictable */
+.screen-tear {
+  animation: tear 3s infinite linear;
+}
+@keyframes tear {
+  0%, 90% { transform: translateX(0); clip-path: inset(0 0 0 0); filter: none; }
+  91% { transform: translateX(5px); clip-path: inset(20% 0 60% 0); filter: drop-shadow(2px 0 var(--color-magenta)); }
+  92% { transform: translateX(-5px); clip-path: inset(60% 0 20% 0); filter: drop-shadow(-2px 0 var(--color-cyan)); }
+  93% { transform: translateX(0); clip-path: inset(0 0 0 0); filter: none; }
+  100% { transform: translateX(0); }
+}
+
+/* Predictable Glitch Rhythm */
+.pulse-steady {
+  animation: pulse-steady 2s infinite steps(2, end);
+}
+@keyframes pulse-steady {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; text-shadow: 2px 0 var(--color-magenta), -2px 0 var(--color-cyan); }
+}
+
+/* Controlled Distortion Hover */
+.controlled-hover {
+  transition: all 0.1s steps(3, end);
+}
+.controlled-hover:hover {
+  transform: skew(-2deg);
+  background-color: var(--color-cyan);
+  color: var(--color-black);
+  box-shadow: 4px 4px 0 var(--color-magenta);
+  border-color: var(--color-magenta);
+}
+
+/* Glitch Text */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-black);
+}
+.glitch-text::before {
+  left: 3px;
+  text-shadow: -2px 0 var(--color-magenta);
+  clip-path: inset(24% 0 58% 0);
+  animation: glitch-anim-1 2.5s infinite linear alternate-reverse;
+}
+.glitch-text::after {
+  left: -3px;
+  text-shadow: -2px 0 var(--color-cyan);
+  clip-path: inset(85% 0 7% 0);
+  animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+@keyframes glitch-anim-1 {
+  0% { clip-path: inset(20% 0 80% 0); }
+  20% { clip-path: inset(60% 0 10% 0); }
+  40% { clip-path: inset(40% 0 50% 0); }
+  60% { clip-path: inset(80% 0 5% 0); }
+  80% { clip-path: inset(10% 0 70% 0); }
+  100% { clip-path: inset(30% 0 50% 0); }
+}
+@keyframes glitch-anim-2 {
+  0% { clip-path: inset(10% 0 60% 0); }
+  20% { clip-path: inset(30% 0 20% 0); }
+  40% { clip-path: inset(70% 0 10% 0); }
+  60% { clip-path: inset(20% 0 50% 0); }
+  80% { clip-path: inset(50% 0 30% 0); }
+  100% { clip-path: inset(5% 0 80% 0); }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #000;
+  border-left: 1px solid var(--color-cyan);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-magenta);
+}
